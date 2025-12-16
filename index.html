@@ -1,0 +1,152 @@
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>BeatRise – Pré-inscription</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-white font-sans">
+
+    <!-- HEADER -->
+    <header class="p-6 flex justify-between items-center">
+        <h1 class="text-3xl font-extrabold">
+            <span class="text-purple-400">BeatRise</span>
+            <span class="text-sm block text-gray-400">from music to growth</span>
+        </h1>
+    </header>
+
+    <!-- HERO -->
+    <section class="text-center mt-10 px-6">
+        <h2 class="text-4xl font-bold mb-4">Rejoins l’évolution de la création hip-hop</h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+            Collabore, crée, partage ta musique. BeatRise connecte les artistes hip-hop.
+        </p>
+    </section>
+
+    <!-- BULLET POINTS -->
+    <!-- BULLET POINTS -->
+<section class="max-w-3xl mx-auto mt-12 px-6 space-y-6">
+
+    <!-- Bullet 1 -->
+    <div>
+        <p class="text-lg font-semibold">• Trouve et collabore avec des artistes talentueux</p>
+        <p class="text-gray-400 mt-1">
+            Découvre des beatmakers, rappeurs et créateurs qui correspondent à ton style. 
+            L’algorithme te propose des profils pertinents pour t’aider à créer de meilleures connexions.
+        </p>
+    </div>
+
+    <!-- Bullet 2 -->
+    <div>
+        <p class="text-lg font-semibold">• Poste tes sons pour que la communauté puisse les apprécier</p>
+        <p class="text-gray-400 mt-1">
+            Partage tes beats, tes couplets ou tes sons complets. Les autres utilisateurs peuvent écouter, liker,
+            commenter ou proposer une collaboration.
+        </p>
+    </div>
+
+    <!-- Bullet 3 -->
+    <div>
+        <p class="text-lg font-semibold">• Collaboration entre artistes gratuite ou payée</p>
+        <p class="text-gray-400 mt-1">
+            Collabore librement ou propose des collaborations payantes. Chaque artiste choisit comment 
+            il souhaite travailler en fonction de la valeur de son art.
+        </p>
+    </div>
+
+    <!-- Bullet 4 -->
+    <div>
+        <p class="text-lg font-semibold">• Une recherche optimisée pour trouver les bons profils</p>
+        <p class="text-gray-400 mt-1">
+            Un système avancé de filtres et de recommandations te permet de trouver exactement le type 
+            d’artistes qui matchent avec ton univers musical.
+        </p>
+    </div>
+
+</section>
+
+
+    <!-- COUNTERS -->
+    <section class="max-w-xl mx-auto mt-14 text-center">
+        <h3 class="text-xl font-bold mb-4">Pré-inscrits actuellement</h3>
+        <div id="stats" class="flex justify-center gap-10 text-lg">
+            <p><strong id="producers">0</strong> Producers</p>
+            <p><strong id="rappers">0</strong> Rappers</p>
+            <p><strong id="others">0</strong> Others</p>
+        </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="max-w-md mx-auto mt-14 bg-gray-900 p-6 rounded-lg shadow-lg">
+        <h3 class="text-2xl font-bold mb-6 text-center">Pré-inscription</h3>
+        <form id="form" class="space-y-4">
+            <div>
+                <label>Email :</label>
+                <input id="email" type="email" required class="w-full mt-1 p-2 rounded bg-gray-800 border border-gray-700"/>
+            </div>
+
+            <div>
+                <label>Je suis :</label>
+                <select id="role" class="w-full mt-1 p-2 rounded bg-gray-800 border border-gray-700">
+                    <option value="producer">Producer</option>
+                    <option value="rapper">Rapper</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 p-3 rounded-lg font-bold">
+                Pré-s’inscrire
+            </button>
+        </form>
+
+        <div class="text-center mt-4 text-gray-400"> — ou — </div>
+        <button onclick="googleSignup()" class="mt-4 w-full bg-white text-black p-3 rounded-lg font-bold">
+            Continuer avec Google
+        </button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center mt-20 mb-10">
+        <a href="mailto:BeatRise.contact@proton.me" class="text-purple-400 hover:text-purple-300 underline">
+            Contact : BeatRise.contact@proton.me
+        </a>
+    </footer>
+
+<script>
+// Form submission
+document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    const role = document.getElementById("role").value;
+
+    await fetch("/api/prelogin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, role })
+    });
+
+    alert("Merci pour ta pré-inscription !");
+    updateStats();
+});
+
+// Google placeholder
+function googleSignup() {
+    alert("Connexion Google à intégrer.");
+}
+
+// Fetch stats
+async function updateStats() {
+    const res = await fetch("/api/stats");
+    const data = await res.json();
+    document.getElementById("producers").innerText = data.producer;
+    document.getElementById("rappers").innerText = data.rapper;
+    document.getElementById("others").innerText = data.other;
+}
+
+updateStats();
+setInterval(updateStats, 4000);
+</script>
+
+</body>
+</html>
